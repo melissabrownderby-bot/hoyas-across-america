@@ -181,6 +181,16 @@ footer ul{margin:0;padding-left:18px}
     <div class="growers" id="meet-list"></div>
   </section>
 
+  <section class="about" id="how">
+    <h2>How It Works</h2>
+    <ol style="margin:0;padding-left:1.4em">
+      <li>Say yes.</li>
+      <li>Pick any hoya you'd enjoy seeing grow on, rooted if you can.</li>
+      <li>Ship it to Draper, Utah. I'm happy to cover the cost.</li>
+      <li>When it arrives, it goes on the map with your name and photos of your plant.</li>
+    </ol>
+  </section>
+
   <section class="about" id="about">
     <h2>About the Project</h2>
     <p>Hoyas Across America is a collection built one grower at a time. Growers in every state each contribute a hoya they've chosen, and when it arrives in Draper, Utah, it goes on the map with their name beside it. Any state can have more than one grower.</p>
@@ -193,7 +203,7 @@ footer ul{margin:0;padding-left:18px}
     <h2>Who's Behind This</h2>
     <img src="img/melissa-brown.jpg" width="900" height="1124" alt="Melissa L. Brown among her plants in Draper, Utah" style="display:block;width:100%;max-width:260px;height:auto;border-radius:4px;margin:6px 0 14px">
     <p>I'm Melissa L. Brown. I grow hoyas in Draper, Utah, and every plant in this collection lives here with me.</p>
-    <p>I reach out to growers directly, the way plant people have always found each other. If a message from me surprised you, that's fair, and everything I'm asking is on this page. You pick any rooted hoya you'd enjoy seeing grow on, and I cover shipping. Your name goes on the map with it. Nothing is sold, and nobody pays anything.</p>
+    <p>I reach out to growers directly, the way plant people have always found each other. If a message from me surprised you, that's fair, and everything I'm asking is on this page. You pick any hoya you'd enjoy seeing grow on, rooted if you can, and I'm happy to cover shipping. Your name goes on the map with it. Nothing is sold, and nobody pays anything.</p>
     <p>Questions about me or the project go to <a href="mailto:hoyasacrossamerica@gmail.com">hoyasacrossamerica@gmail.com</a>. I answer every one.</p>
     <p class="back"><a href="#map">Back to the map</a></p>
   </section>
@@ -218,7 +228,7 @@ footer ul{margin:0;padding-left:18px}
 
   <section class="about" id="contribute">
     <h2>Want to Be Part of It?</h2>
-    <p>Grow hoyas? I'd love to have you. Just write to <a href="mailto:hoyasacrossamerica@gmail.com">hoyasacrossamerica@gmail.com</a> and say you're in, and I'll send you a prepaid shipping label. Any rooted hoya you'd enjoy seeing in the collection is welcome. One is plenty, though some growers choose to contribute more. States can have more than one grower, so it's never too late to join yours.</p>
+    <p>Grow hoyas? I'd love to have you. Just write to <a href="mailto:hoyasacrossamerica@gmail.com">hoyasacrossamerica@gmail.com</a> and say you're in, and I'll send you a prepaid shipping label. Any hoya you'd enjoy seeing in the collection is welcome, rooted if you can. One is plenty, though some growers choose to contribute more. States can have more than one grower, so it's never too late to join yours.</p>
     <p>Please also follow the project on Facebook here: <a href="https://www.facebook.com/HoyasAcrossAmerica" target="_blank" rel="noopener">facebook.com/HoyasAcrossAmerica</a></p>
     <p class="back"><a href="#map">Back to the map</a></p>
   </section>
@@ -993,7 +1003,7 @@ footer ul{margin:0;padding-left:18px}
   vlist.innerHTML = '<strong>Map history</strong><ul>' + pub.map(v=>'<li>'+fmtD(v.date)+': '+esc(v.note)+'</li>').join('') + '</ul>';
 
   const meetSec=document.getElementById('meet'), collSec=document.getElementById('collection');
-  const commSec=document.getElementById('committed'); function showView(v){ meetSec.hidden=v!=='meet'; collSec.hidden=v!=='collection'; commSec.hidden=v!=='committed'; const main=!v; [sheet,document.querySelector('.cta'),document.getElementById('tally'),document.getElementById('about'),document.getElementById('behind'),document.getElementById('faq'),document.getElementById('contribute')].forEach(el=>{if(el) el.hidden=!main;}); }
+  const commSec=document.getElementById('committed'); function showView(v){ meetSec.hidden=v!=='meet'; collSec.hidden=v!=='collection'; commSec.hidden=v!=='committed'; const main=!v; [sheet,document.querySelector('.cta'),document.getElementById('tally'),document.getElementById('how'),document.getElementById('about'),document.getElementById('behind'),document.getElementById('faq'),document.getElementById('contribute')].forEach(el=>{if(el) el.hidden=!main;}); }
   function showMeet(on){ showView(on?'meet':null); }
   [['#meet','meet',meetSec],['#collection','collection',collSec],['#committed','committed',commSec]].forEach(([hs,v,sec])=>document.querySelectorAll('a[href="'+hs+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView(v);sec.scrollIntoView({behavior:'smooth',block:'start'});})));
   ['meet-back','coll-back','comm-back'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{e.preventDefault();showView(null);document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});}));
