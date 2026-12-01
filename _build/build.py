@@ -265,4 +265,15 @@ open(os.path.join(OUT, "404.html"), "w").write(
     f'<title>Not found | Hoyas Across America</title><body style="font:18px/1.5 sans-serif;max-width:640px;margin:40px auto;padding:0 18px">'
     f'<h1>That page isn\'t here.</h1><p><a href="/">Go to the Hoyas Across America map</a></p></body></html>')
 open(os.path.join(OUT, "CNAME"), "w").write(DOMAIN + "\n")
+
+# Private visitor counts (GoatCounter, approved by Melissa Dec 1, 2026). Dashboard: hoyasacrossamerica.goatcounter.com
+GOATCOUNTER = '<script data-goatcounter="https://hoyasacrossamerica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+for root, _, files in os.walk(OUT):
+    for fn in files:
+        if fn.endswith(".html"):
+            p = os.path.join(root, fn)
+            html = open(p, encoding="utf-8").read()
+            if "data-goatcounter" not in html:
+                html = html.replace("</body>", GOATCOUNTER + "</body>", 1) if "</body>" in html else html + GOATCOUNTER
+                open(p, "w", encoding="utf-8").write(html)
 print(f"Built {OUT}: home + {len(states)} state pages, {n_growers} growers, {n_committed} committed, domain {DOMAIN}")
