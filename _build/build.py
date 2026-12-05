@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Hoyas Across America website from the map artifact's index.html.
+"""Build the Hoyas Across America website from _build/src-index.html.
 
 Usage: python3 build.py [src-index.html] [out-dir]
 Env:   HAA_DOMAIN (default hoyasacrossamerica.com)
 
-The artifact stays the single source of truth: every map update is made there,
-then this script regenerates the public site (home page plus one crawlable
+_build/src-index.html in this repo is the single source of truth (since Dec 5,
+2026; the claude.ai artifact is now only a pointer to the domain). Every map
+update is made there, then this script regenerates the public site (home page plus one crawlable
 page per state, sitemap, robots) and the output folder is deployed.
 """
 import html, json, os, re, shutil, sys, datetime
