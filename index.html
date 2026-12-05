@@ -142,7 +142,7 @@ footer ul{margin:0;padding-left:18px}
     <h1 class="hero"><img src="img/hero.jpg" width="1536" height="1024" alt="Hoyas Across America: a botanical map of the United States, hoya vines across the country, one hand passing a potted hoya to two cupped hands"></h1>
     <div class="stamp" id="stamp"></div>
   </header>
-  <nav class="toplinks" aria-label="Page sections"><a href="#about">About the Project</a><span aria-hidden="true">·</span><a href="#behind">Who's Behind This</a><span aria-hidden="true">·</span><a href="#meet">Meet the Growers</a><span aria-hidden="true">·</span><a href="#contribute">Get Involved</a><span aria-hidden="true">·</span><a href="#collection">The Collection</a></nav>
+  <nav class="toplinks" aria-label="Page sections"><a href="#about">About the Project</a><span aria-hidden="true">·</span><a href="#behind">About Me &amp; Questions</a><span aria-hidden="true">·</span><a href="#meet">Meet the Growers</a><span aria-hidden="true">·</span><a href="#contribute">Get Involved</a><span aria-hidden="true">·</span><a href="#collection">The Collection</a></nav>
   <p class="tally" id="tally"></p>
   <p class="cta">Select a state to meet its growers.</p>
 
@@ -189,16 +189,16 @@ footer ul{margin:0;padding-left:18px}
     <p class="back"><a href="#map">Back to the map</a></p>
   </section>
 
-  <section class="about" id="behind">
+  <section class="about" id="behind" hidden>
+    <p class="back"><a href="#map" id="behind-back">← Back to the map</a></p>
     <h2>Who's Behind This</h2>
     <img src="img/melissa-brown.jpg" width="900" height="1124" alt="Melissa L. Brown among her plants in Draper, Utah" style="display:block;width:100%;max-width:260px;height:auto;border-radius:4px;margin:6px 0 14px">
     <p>I'm Melissa L. Brown. I grow hoyas in Draper, Utah, and every plant in this collection lives here with me.</p>
     <p>I reach out to growers directly, the way plant people have always found each other. If a message from me surprised you, that's fair, and everything I'm asking is on this page. You pick any hoya you'd enjoy seeing grow on, rooted if you can, and I'm happy to cover shipping. Your name goes on the map with it. Nothing is sold, and nobody pays anything.</p>
     <p>Questions about me or the project go to <a href="mailto:hoyasacrossamerica@gmail.com">hoyasacrossamerica@gmail.com</a>. I answer every one.</p>
-    <p class="back"><a href="#map">Back to the map</a></p>
   </section>
 
-  <section class="about faq" id="faq">
+  <section class="about faq" id="faq" hidden>
     <h2>Questions</h2>
     <h3>How do I know it's real?</h3>
     <p>Every grower who has taken part is named on the map with the plant they chose and photos of it. Nobody pays anything to take part.</p>
@@ -214,6 +214,7 @@ footer ul{margin:0;padding-left:18px}
     <p>They live in Draper, Utah, and grow together as one collection. Each one stays on the map with its grower's name.</p>
     <h3>Can I take part?</h3>
     <p>Yes, even if your state is already on the map. Email <a href="mailto:hoyasacrossamerica@gmail.com">hoyasacrossamerica@gmail.com</a>.</p>
+    <p class="back"><a href="#map" id="faq-back">← Back to the map</a></p>
   </section>
 
   <section class="about" id="contribute">
@@ -258,12 +259,13 @@ footer ul{margin:0;padding-left:18px}
   vlist.innerHTML = '<strong>Map history</strong><ul>' + pub.map(v=>'<li>'+fmtD(v.date)+': '+esc(v.note)+'</li>').join('') + '</ul>';
 
   const meetSec=document.getElementById('meet'), collSec=document.getElementById('collection');
-  const commSec=document.getElementById('committed'); function showView(v){ meetSec.hidden=v!=='meet'; collSec.hidden=v!=='collection'; commSec.hidden=v!=='committed'; const main=!v; [sheet,document.querySelector('.cta'),document.getElementById('tally'),document.getElementById('how'),document.getElementById('about'),document.getElementById('behind'),document.getElementById('faq'),document.getElementById('contribute')].forEach(el=>{if(el) el.hidden=!main;}); }
+  const commSec=document.getElementById('committed'); const meSecs=[document.getElementById('behind'),document.getElementById('faq')]; function showView(v){ meetSec.hidden=v!=='meet'; collSec.hidden=v!=='collection'; commSec.hidden=v!=='committed'; meSecs.forEach(s=>{if(s) s.hidden=v!=='me';}); const main=!v; [sheet,document.querySelector('.cta'),document.getElementById('tally'),document.getElementById('how'),document.getElementById('about'),document.getElementById('contribute')].forEach(el=>{if(el) el.hidden=!main;}); }
   function showMeet(on){ showView(on?'meet':null); }
   [['#meet','meet',meetSec],['#collection','collection',collSec],['#committed','committed',commSec]].forEach(([hs,v,sec])=>document.querySelectorAll('a[href="'+hs+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView(v);sec.scrollIntoView({behavior:'smooth',block:'start'});})));
-  ['meet-back','coll-back','comm-back'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{e.preventDefault();showView(null);document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});}));
+  ['#behind','#faq'].forEach(hs=>document.querySelectorAll('a[href="'+hs+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView('me');document.getElementById(hs.slice(1)).scrollIntoView({behavior:'smooth',block:'start'});})));
+  ['meet-back','coll-back','comm-back','behind-back','faq-back'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{e.preventDefault();showView(null);document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});}));
   document.querySelectorAll('a[href="#about"],a[href="#contribute"]').forEach(a=>a.addEventListener('click',()=>showView(null)));
-  if(location.hash==='#meet') showView('meet'); if(location.hash==='#collection') showView('collection'); if(location.hash==='#committed') showView('committed');
+  if(location.hash==='#meet') showView('meet'); if(location.hash==='#collection') showView('collection'); if(location.hash==='#committed') showView('committed'); if(location.hash==='#behind'||location.hash==='#faq') showView('me');
   fetch('states-10m.json').then(r=>r.json()).then(topo=>{
     const states = topojson.feature(topo, topo.objects.states).features.filter(f=>+f.id<=56 && !["11","60","66","69","72","78"].includes(f.id));
     drawMain(states);
