@@ -176,7 +176,7 @@ def state_page(s):
     who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
     title = f"{s['name']} | Hoyas Across America"
     desc = f"{s['name']} in Hoyas Across America: {who} contributed {'; '.join(plants)} to a hoya collection growing together in Draper, Utah."
-    first_photo = next((p["photo"] for g in s["growers"] for p in g.get("plants", []) if p.get("photo")), "img/hero.jpg")
+    first_photo = (s["growers"][0].get("share_photo") if s["growers"] else None) or next((p["photo"] for g in s["growers"] for p in g.get("plants", []) if p.get("photo")), "img/hero.jpg")
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Hoyas Across America", "item": BASE + "/"},
         {"@type": "ListItem", "position": 2, "name": s["name"], "item": f'{BASE}/states/{s["slug"]}/'}]}
@@ -206,7 +206,7 @@ def grower_page(g):
     title = f'{g["grower"]}, {g["_state"]} | Hoyas Across America'
     biz = f' of {g["business"]}' if g.get("business") else ""
     desc = f'{g["grower"]}{biz} ({g.get("location","")}) contributed {g.get("plant","")} to Hoyas Across America, a hoya collection from growers in every state, growing together in Draper, Utah.'
-    photo = next((p["photo"] for p in g.get("plants", []) if p.get("photo")), "img/hero.jpg")
+    photo = g.get("share_photo") or next((p["photo"] for p in g.get("plants", []) if p.get("photo")), "img/hero.jpg")
     url = f'{BASE}/growers/{g["_slug"]}/'
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Hoyas Across America", "item": BASE + "/"},
