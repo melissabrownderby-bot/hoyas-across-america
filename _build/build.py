@@ -103,7 +103,7 @@ static_block = (
     '<h2>States on the Map</h2>'
     f'<p>{n_growers} growers in {n_states} states so far, with {n_committed} more committed. Each state has its own page with every grower, their plant and their photos.</p>'
     f'<p>{state_links}</p>'
-    '<p>Growers: ' + " · ".join(f'<a href="/growers/{g["_slug"]}/">{e(g["grower"])}</a>' for s in states for g in s["growers"]) + '</p>'
+    '<p>Growers: ' + " · ".join(f'<a href="/growers/{g["_slug"]}/">{e(g["grower"])}</a>' for g in sorted((g for s in states for g in s["growers"]), key=lambda g: g.get("joined") or "9999")) + '</p>'
     '</section>\n  <footer>'
 )
 home = home.replace("<footer>", static_block, 1)
