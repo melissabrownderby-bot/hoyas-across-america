@@ -34,9 +34,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17p
   padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 48px}
 .wrap{max-width:1180px;margin:0 auto}
 header{display:grid;justify-items:center;gap:6px;margin-bottom:12px}
-h1.hero{margin:0;width:100%;max-width:320px}
-h1.hero img{display:block;width:100%;height:auto;border-radius:50%}
-:root[data-theme="dark"] h1.hero img{border-radius:50%}
+h1.hero{margin:0;width:100%;max-width:1100px}
+h1.hero img{display:block;width:100%;height:auto;border-radius:6px}
+:root[data-theme="dark"] h1.hero img{border-radius:6px}
 @media (min-width:700px){h1.hero{max-width:1100px}h1.hero img,:root[data-theme="dark"] h1.hero img{border-radius:6px}}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5.2vw,58px);letter-spacing:.01em;line-height:1;margin:0;text-wrap:balance;font-variation-settings:"opsz" 144}
 .stamp{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-variant-numeric:tabular-nums}
@@ -141,7 +141,7 @@ footer ul{margin:0;padding-left:18px}
 <div class="wrap">
   <!--moved-banner--><div id="moved-banner" style="background:#386C6B;color:#F7F7F3;text-align:center;padding:10px 14px;font:16px/1.4 'Alegreya Sans','Segoe UI',sans-serif">Hoyas Across America has its own home: <a href="https://hoyasacrossamerica.com" target="_blank" rel="noopener" style="color:#F7F7F3;font-weight:700">hoyasacrossamerica.com</a></div><!--/moved-banner-->
 <header>
-    <h1 class="hero"><picture><source media="(min-width: 700px)" srcset="img/banner.jpg"><img src="img/logo.jpg" width="1024" height="1024" alt="Hoyas Across America logo: a hoya flower cluster and leaves in front of a map of the United States"></picture></h1>
+    <h1 class="hero"><picture><source media="(min-width: 700px)" srcset="img/banner.jpg"><img src="img/banner-phone.jpg" width="1375" height="660" alt="Hoyas Across America: a hoya flower cluster and leaves over a map of the United States"></picture></h1>
     <div class="stamp" id="stamp"></div>
   </header>
   <nav class="toplinks" aria-label="Page sections"><a href="#about">About the Project</a><span aria-hidden="true">·</span><a href="#behind">About the Grower &amp; Questions</a><span aria-hidden="true">·</span><a href="#meet">Meet the Growers</a><span aria-hidden="true">·</span><a href="#contribute">Get Involved</a><span aria-hidden="true">·</span><a href="#collection">The Collection</a></nav>
