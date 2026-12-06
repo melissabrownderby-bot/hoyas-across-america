@@ -61,7 +61,7 @@ ORG = {
     "@type": "Organization",
     "name": "Hoyas Across America",
     "url": BASE + "/",
-    "logo": BASE + "/img/hero.jpg",
+    "logo": BASE + "/img/logo.jpg",
     "email": EMAIL,
     "description": DESC,
     "founder": {"@type": "Person", "name": "Melissa L. Brown", "address": {"@type": "PostalAddress", "addressLocality": "Draper", "addressRegion": "UT", "addressCountry": "US"}},
@@ -69,12 +69,10 @@ ORG = {
     "sameAs": [FB],
 }
 
-FAVICON = ('<link rel="icon" href="data:image/svg+xml,'
-           '%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E'
-           '%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23386C6B%22/%3E'
-           '%3Cpath d=%22M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z%22 fill=%22%23F7F7F3%22/%3E%3C/svg%3E">')
+FAVICON = ('<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">'
+           '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">')
 
-def head_meta(title, desc, path, image="/img/hero.jpg", extra_ld=None):
+def head_meta(title, desc, path, image="/img/logo-share.jpg", extra_ld=None):
     url = BASE + path
     lds = [ORG] + ([extra_ld] if extra_ld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
@@ -119,7 +117,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--body)}
 .wrap{max-width:760px;margin:0 auto;padding:16px 18px 48px}
 a{color:var(--line)}
 .top{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--panel-line);padding-bottom:10px;margin-bottom:18px}
-.top img{width:120px;height:auto;display:block}
+.top img{width:84px;height:auto;display:block}
 .top nav{font-size:15px;margin-left:auto;text-align:right}
 h1{font:800 clamp(28px,6vw,42px)/1.1 var(--display);margin:8px 0 6px}
 h2{font:800 26px/1.2 var(--display);margin:0 0 2px}
@@ -176,7 +174,7 @@ def state_page(s):
     who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
     title = f"{s['name']} | Hoyas Across America"
     desc = f"{s['name']} in Hoyas Across America: {who} contributed {'; '.join(plants)} to a hoya collection growing together in Draper, Utah."
-    first_photo = (s["growers"][0].get("share_photo") if s["growers"] else None) or next((p["photo"] for g in s["growers"] for p in g.get("plants", []) if p.get("photo")), "img/hero.jpg")
+    first_photo = (s["growers"][0].get("share_photo") if s["growers"] else None) or next((p["photo"] for g in s["growers"] for p in g.get("plants", []) if p.get("photo")), "img/logo-share.jpg")
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Hoyas Across America", "item": BASE + "/"},
         {"@type": "ListItem", "position": 2, "name": s["name"], "item": f'{BASE}/states/{s["slug"]}/'}]}
@@ -191,7 +189,7 @@ def state_page(s):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>{PAGE_CSS}</style></head><body><div class="wrap">
-<header class="top"><a href="/"><img src="/img/hero.jpg" width="1536" height="1024" alt="Hoyas Across America"></a>
+<header class="top"><a href="/"><img src="/img/logo.jpg" width="1024" height="1024" alt="Hoyas Across America logo"></a>
 <nav><a href="/#{s['slug']}">{e(s['name'])} on the map</a><br><a href="/">All states</a></nav></header>
 <main>
 <h1>{e(s['name'])}</h1>
@@ -206,7 +204,7 @@ def grower_page(g):
     title = f'{g["grower"]}, {g["_state"]} | Hoyas Across America'
     biz = f' of {g["business"]}' if g.get("business") else ""
     desc = f'{g["grower"]}{biz} ({g.get("location","")}) contributed {g.get("plant","")} to Hoyas Across America, a hoya collection from growers in every state, growing together in Draper, Utah.'
-    photo = g.get("share_photo") or next((p["photo"] for p in g.get("plants", []) if p.get("photo")), "img/hero.jpg")
+    photo = g.get("share_photo") or next((p["photo"] for p in g.get("plants", []) if p.get("photo")), "img/logo-share.jpg")
     url = f'{BASE}/growers/{g["_slug"]}/'
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Hoyas Across America", "item": BASE + "/"},
@@ -219,7 +217,7 @@ def grower_page(g):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>{PAGE_CSS}</style></head><body><div class="wrap">
-<header class="top"><a href="/"><img src="/img/hero.jpg" width="1536" height="1024" alt="Hoyas Across America"></a>
+<header class="top"><a href="/"><img src="/img/logo.jpg" width="1024" height="1024" alt="Hoyas Across America logo"></a>
 <nav><a href="/states/{g['_state_slug']}/">All {e(g['_state'])} growers</a><br><a href="/#{g['_state_slug']}">{e(g['_state'])} on the map</a></nav></header>
 <main>
 <p class="credit" style="text-transform:uppercase;letter-spacing:.06em;margin:0">{e(g['_state'])} · Hoyas Across America</p>
@@ -241,7 +239,10 @@ for fn in sorted(os.listdir("img")):
     im = Image.open(src_p)
     if max(im.size) > 1400:
         im.thumbnail((1400, 1400), Image.LANCZOS)
-    im.convert("RGB").save(dst_p, "JPEG", quality=82, optimize=True, progressive=True)
+    if fn.lower().endswith(".png"):
+        im.save(dst_p, "PNG", optimize=True)
+    else:
+        im.convert("RGB").save(dst_p, "JPEG", quality=82, optimize=True, progressive=True)
     if os.path.getsize(dst_p) > os.path.getsize(src_p):
         shutil.copy(src_p, dst_p)
 shutil.copytree("js", os.path.join(OUT, "js"))
